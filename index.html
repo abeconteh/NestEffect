@@ -89,10 +89,8 @@
   .hero-desc{margin-top:2rem; max-width:40rem; font-size:1.125rem; color:rgba(249,246,240,.6); line-height:1.7;}
   @media(min-width:640px){.hero-desc{font-size:1.25rem;}}
   .hero-actions{margin-top:2.5rem; display:flex; flex-wrap:wrap; gap:1rem;}
-  .hero-grid{margin-top:4rem; display:grid; grid-template-columns:repeat(2,1fr); gap:.75rem;}
-  @media(min-width:640px){.hero-grid{grid-template-columns:repeat(3,1fr);}}
-  @media(min-width:1024px){.hero-grid{grid-template-columns:repeat(6,1fr);}}
-  .hero-card{display:flex; flex-direction:column; align-items:center; gap:.75rem; padding:1.25rem; text-align:center; transition:all .3s; border:1px solid rgba(249,246,240,.1);}
+  .hero-grid{margin-top:4rem; display:grid; grid-template-columns:repeat(3,1fr); gap:.75rem; max-width:40rem;}
+    .hero-card{display:flex; flex-direction:column; align-items:center; gap:.75rem; padding:1.25rem; text-align:center; transition:all .3s; border:1px solid rgba(249,246,240,.1);}
   .hero-card:hover{border-color:rgba(139,26,26,.4); background:rgba(28,26,22,.6);}
   .hero-card-icon{display:flex; height:2.75rem; width:2.75rem; align-items:center; justify-content:center; border-radius:.5rem; background:var(--ink-800); color:rgba(249,246,240,.6); transition:all .3s; font-size:1.15rem;}
   .hero-card:hover .hero-card-icon{background:var(--crimson-700); color:var(--cream-100);}
@@ -151,6 +149,24 @@
   .keyfocus-grid{margin-top:2rem; display:grid; grid-template-columns:repeat(2,1fr); gap:.75rem;}
   .keyfocus-item{border-radius:.5rem; border:1px solid rgba(249,246,240,.1); background:rgba(28,26,22,.4); padding:.75rem 1rem;}
   .keyfocus-item span{font-size:.875rem; font-weight:500; color:rgba(249,246,240,.8);}
+  .vm-grid{margin-top:1.75rem; display:grid; grid-template-columns:1fr; gap:.75rem;}
+  @media(min-width:640px){.vm-grid{grid-template-columns:1fr 1fr;}}
+  .vm-item{border-radius:.5rem; border:1px solid rgba(249,246,240,.1); background:rgba(28,26,22,.4); padding:1rem;}
+  .vm-item .vm-label{font-size:.7rem; font-weight:600; text-transform:uppercase; letter-spacing:.15em; color:var(--crimson-400); margin-bottom:.4rem;}
+  .vm-item p{margin:0; font-size:.875rem; color:rgba(249,246,240,.7); line-height:1.6;}
+  .tag-pill{display:inline-block; margin-bottom:1rem; border-radius:9999px; border:1px solid rgba(139,26,26,.5); background:rgba(139,26,26,.12); padding:.3rem .75rem; font-size:.7rem; font-weight:600; text-transform:uppercase; letter-spacing:.12em; color:var(--crimson-400);}
+  .sub-heading-small{margin:-.5rem 0 1rem; font-size:.8rem; font-weight:600; text-transform:uppercase; letter-spacing:.15em; color:rgba(249,246,240,.45);}
+  .needs-grid{margin-top:1.5rem; display:grid; grid-template-columns:1fr; gap:.75rem;}
+  @media(min-width:640px){.needs-grid{grid-template-columns:repeat(3,1fr);}}
+  .needs-item{border-radius:.5rem; border:1px solid rgba(249,246,240,.1); background:rgba(28,26,22,.4); padding:1rem;}
+  .needs-item h5{margin:0 0 .4rem; font-size:.95rem; color:var(--cream-100);}
+  .needs-item p{margin:0; font-size:.8rem; color:rgba(249,246,240,.6); line-height:1.6;}
+  .grafted-card{margin-top:1.75rem; border-radius:.75rem; border:1px solid rgba(139,26,26,.45); background:linear-gradient(135deg, rgba(139,26,26,.18), rgba(28,26,22,.5)); padding:1.25rem 1.5rem;}
+  .grafted-card .g-label{font-size:.7rem; font-weight:600; text-transform:uppercase; letter-spacing:.2em; color:var(--crimson-400);}
+  .grafted-card h5{margin:.35rem 0 .6rem; font-size:1.35rem;}
+  .grafted-card p{margin:0 0 1rem; font-size:.875rem; color:rgba(249,246,240,.7); line-height:1.65;}
+  .grafted-card a{display:inline-flex; align-items:center; gap:.5rem; font-size:.875rem; font-weight:600; color:var(--crimson-400);}
+  .grafted-card a:hover{color:var(--cream-100);}
   .biz-footer-link{margin-top:2rem; padding-top:1.5rem; border-top:1px solid rgba(249,246,240,.05);}
   .biz-footer-link a{display:inline-flex; align-items:center; gap:.5rem; font-size:.875rem; font-weight:600; color:var(--crimson-500);}
   .biz-footer-link a:hover{color:var(--crimson-400);}
@@ -178,7 +194,7 @@
   .pillar-card p{font-size:.875rem; color:rgba(249,246,240,.5); line-height:1.6; margin:0;}
 
   /* Contact */
-  #contact{background:var(--ink-950); padding:6rem 0;}
+  #contact{background:var(--ink-950); padding:6rem 0; overflow:hidden;}
   @media(min-width:640px){#contact{padding:8rem 0;}}
   .contact-glow{position:absolute; top:0; left:50%; transform:translateX(-50%); height:16rem; width:600px; border-radius:9999px; background:rgba(139,26,26,.1); filter:blur(64px);}
   .contact-head{margin:0 auto; max-width:42rem; text-align:center;}
@@ -260,7 +276,7 @@ function icon(name, cls){
 }
 
 /* ---------- Data ---------- */
-const businesses = [
+const allBusinesses = [
   {
     id: 'outbacknest', name: 'NestEffect OutbackNest', shortName: 'OutbackNest',
     tagline: '3D-printed, carbon-negative social impact housing', icon: 'home',
@@ -370,24 +386,48 @@ const businesses = [
     ]
   },
   {
-    id: 'nesteffect-foundation', name: 'NestEffect Foundation', shortName: 'Foundation',
-    tagline: 'ACNC-registered non-profit delivering essential relief', icon: 'heart',
+    id: 'nesteffect-foundation', name: 'NestEffect Foundation (SERA Conteh Foundation)', shortName: 'Foundation',
+    tagline: 'Free food, shelter and clothing for vulnerable communities', icon: 'heart',
     image: 'https://source.unsplash.com/1200x900/?charity,community-support',
-    keyFocus: ['Emergency relief','Food security','Essential assistance','Non-profit community housing support'],
+    keyFocus: [],
     subTabs: [
-      {id:'overview', label:'Overview', heading:'From emergency relief to lasting independence',
-        body:'NestEffect Foundation (SERA Conteh Foundation) is an ACNC-registered non-profit organization (established February 2022) operating alongside NestEffect Group to deliver essential relief and long-term stability to vulnerable individuals and families. Grounded in the belief that shelter, nutritious food, and essential clothing are fundamental rights, the Foundation works in tandem with OutbackNest to alleviate cost-of-living pressure, protect individuals fleeing domestic violence, and restore dignity to communities in crisis.',
-        bullets:['ACNC-registered non-profit established February 2022','Believes shelter, food, and clothing are fundamental rights','Works in tandem with OutbackNest for housing pathways','Protects individuals fleeing domestic violence']},
-      {id:'vision', label:'Vision', heading:'Crisis-resilient communities',
-        body:'Empowered, crisis-resilient communities where no family experiences displacement, food insecurity, or basic material deprivation.'},
-      {id:'mission', label:'Mission', heading:'Bridging relief and independence',
-        body:'To bridge the gap between emergency relief and lasting independence by providing essential food, clothing, and safe shelter pathways to those in need.'},
-      {id:'key-focus', label:'Key Focus', heading:'Our community support areas',
-        body:'The Foundation focuses on delivering essential relief and long-term stability to vulnerable individuals and families across Australia.',
-        bullets:['Emergency relief','Food security','Essential assistance','Non-profit community housing support']}
+      {id:'overview', label:'Overview', heading:'From essential relief to lasting stability',
+        body:"NestEffect Foundation (SERA Conteh Foundation) is an ACNC-registered non-profit (established February 2022) operating alongside NestEffect Group. The Foundation bridges the gap between essential relief and lasting stability. Food, shelter and clothing aren’t rewards. They are basic rights, and we are here to deliver them.",
+        bullets:['ACNC-registered non-profit established February 2022','Free food, shelter and clothing for people doing it tough','Works in tandem with OutbackNest to gift homes','Supports people fleeing domestic violence']},
+      {id:'food', label:'Food', heading:'Food', subheading:'Direct Grocery Rescue', tag:'Daily relief',
+        body:'We run a structured food rescue network that secures near-expiry supermarket groceries, providing immediate daily relief to rough sleepers and low-income households.'},
+      {id:'shelter', label:'Shelter', heading:'Shelter', subheading:'Free Sustainable Housing', tag:'Gifted free',
+        body:'We partner with OutbackNest to gift homes completely free to homeless families and domestic violence survivors, giving them a safe and dignified place to call home.'},
+      {id:'clothing', label:'Clothing', heading:'Clothing', subheading:'Essential Material Relief', tag:'Dignity restored',
+        body:'We intercept and distribute high-quality essential clothing items to restore immediate human dignity and ease crushing cost-of-living pressures for vulnerable communities.'},
+      {id:'ministries', label:'NestEffect Ministries', heading:'NestEffect Ministries', subheading:'A ministry of NestEffect Foundation',
+        body:'NestEffect Ministries drives holistic transformation in our community, meeting not just physical needs but spiritual needs too. A warm meal, a safe bed and clean clothes meet urgent needs. Hope, faith and belonging help a life flourish. We care for the whole person: body, soul and spirit.',
+        needs:[
+          {title:'Physical Needs', body:'Food, shelter and clothing, delivered free through NestEffect Foundation to people doing it tough.'},
+          {title:'Spiritual Needs', body:'Prayer, encouragement and pastoral care that speak to the heart and offer hope, belonging and purpose.'},
+          {title:'Holistic Transformation', body:'Walking alongside people over time so lives, families and whole communities are renewed from the inside out.'}
+        ],
+        grafted:true}
     ]
   }
 ];
+
+/* Front page: OutbackNest, the Foundation, and everything else under "Other" */
+const otherIds = ['easysolar','sera-clean-energy','secondvolt','steward-plus','contex'];
+const findBiz = id => allBusinesses.find(b=>b.id===id);
+const otherGroup = {
+  id:'other', name:'Other NestEffect Group Businesses', shortName:'Other',
+  tagline:'Clean energy, circular economy, ethical finance and consulting', icon:'layers',
+  image: findBiz('easysolar').image, keyFocus: [],
+  subTabs: otherIds.map(id=>{
+    const b = findBiz(id);
+    const st = k => (b.subTabs.find(t=>t.id===k)||{});
+    return {id:b.id, label:b.shortName, heading:st('overview').heading, body:st('overview').body, bullets:st('overview').bullets,
+      vision:st('vision').body, mission:st('mission').body,
+      image:b.image, icon:b.icon, title:b.name, tagline:b.tagline, shortName:b.shortName};
+  })
+};
+const businesses = [findBiz('outbacknest'), findBiz('nesteffect-foundation'), otherGroup];
 
 const pillars = [
   {icon:'home', title:'Housing', description:'3D-printed, carbon-negative homes for regional and remote communities.'},
@@ -481,7 +521,7 @@ function renderHero(){
       </div>
       <div class="hero-grid animate-fade-in-up" style="animation-delay:.55s;">
         ${businesses.map(b=>`
-          <a href="#businesses" class="card-surface hero-card jump-businesses">
+          <a href="#businesses" class="card-surface hero-card jump-businesses" data-biz="${b.id}">
             <div class="hero-card-icon">${icon(b.icon)}</div>
             <span>${b.shortName}</span>
           </a>`).join('')}
@@ -497,6 +537,7 @@ function renderHero(){
 function renderBusinessTabs(){
   const current = businesses.find(b=>b.id===activeBusiness);
   const subTab = current.subTabs.find(t=>t.id===activeSubTab) || current.subTabs[0];
+  const media = {image: subTab.image||current.image, icon: subTab.icon||current.icon, title: subTab.title||current.name, tagline: subTab.tagline||current.tagline};
   return `
   <section id="businesses">
     <div class="bg-grid-overlay bg-grid"></div>
@@ -522,12 +563,12 @@ function renderBusinessTabs(){
       <div class="biz-panel">
         <div class="biz-media card-surface">
           <div class="biz-media-inner">
-            <img src="${current.image}" alt="${current.name}" onerror="this.onerror=null;this.style.display='none';this.parentElement.style.background='linear-gradient(135deg, var(--ink-800), var(--ink-950))';" />
+            <img src="${media.image}" alt="${media.title}" onerror="this.onerror=null;this.style.display='none';this.parentElement.style.background='linear-gradient(135deg, var(--ink-800), var(--ink-950))';" />
             <div class="biz-media-overlay"></div>
             <div class="biz-media-caption">
-              <div class="biz-media-icon">${icon(current.icon)}</div>
-              <h3 class="heading-serif">${current.name}</h3>
-              <p>${current.tagline}</p>
+              <div class="biz-media-icon">${icon(media.icon)}</div>
+              <h3 class="heading-serif">${media.title}</h3>
+              <p>${media.tagline}</p>
             </div>
           </div>
         </div>
@@ -535,22 +576,40 @@ function renderBusinessTabs(){
         <div class="biz-detail card-surface">
           <div class="subtabs">
             ${current.subTabs.map(t=>`
-              <button class="subtab ${t.id===activeSubTab?'active':''}" data-subtab="${t.id}">${t.label}</button>`).join('')}
+              <button class="subtab ${t.id===subTab.id?'active':''}" data-subtab="${t.id}">${t.label}</button>`).join('')}
           </div>
           <div class="subtab-content animate-fade-in">
+            ${subTab.tag ? `<span class="tag-pill">${subTab.tag}</span>` : ''}
             <h4 class="heading-serif">${subTab.heading}</h4>
+            ${subTab.subheading ? `<div class="sub-heading-small">${subTab.subheading}</div>` : ''}
             <p>${subTab.body}</p>
             ${subTab.bullets ? `
               <ul class="subtab-bullets">
                 ${subTab.bullets.map(bl=>`<li><span class="dot"></span><span class="txt">${bl}</span></li>`).join('')}
               </ul>` : ''}
+            ${subTab.vision || subTab.mission ? `
+              <div class="vm-grid">
+                ${subTab.vision ? `<div class="vm-item"><div class="vm-label">Vision</div><p>${subTab.vision}</p></div>` : ''}
+                ${subTab.mission ? `<div class="vm-item"><div class="vm-label">Mission</div><p>${subTab.mission}</p></div>` : ''}
+              </div>` : ''}
+            ${subTab.needs ? `
+              <div class="needs-grid">
+                ${subTab.needs.map(n=>`<div class="needs-item"><h5 class="heading-serif">${n.title}</h5><p>${n.body}</p></div>`).join('')}
+              </div>` : ''}
+            ${subTab.grafted ? `
+              <div class="grafted-card">
+                <div class="g-label">Part of NestEffect Ministries</div>
+                <h5 class="heading-serif">Grafted</h5>
+                <p>Grafted is a Bible study and discipleship app for iPhone. It includes a journal, prayer list, highlights, notes, a quiet-time streak and a Family Devotional for parents and children. It works fully offline, needs no account, and keeps everything you enter on your device.</p>
+                <a href="/grafted/privacy">Grafted Privacy Policy ${icon('arrowRight')}</a>
+              </div>` : ''}
             ${subTab.id==='key-focus' ? `
               <div class="keyfocus-grid">
                 ${current.keyFocus.map(f=>`<div class="keyfocus-item"><span>${f}</span></div>`).join('')}
               </div>` : ''}
           </div>
           <div class="biz-footer-link">
-            <a href="#contact">Learn more about ${current.shortName} ${icon('arrowRight')}</a>
+            <a href="#contact">Learn more about ${subTab.shortName||current.shortName} ${icon('arrowRight')}</a>
           </div>
         </div>
       </div>
@@ -685,7 +744,7 @@ function renderFooter(){
         <div class="footer-col wide">
           <h4>Our Businesses</h4>
           <ul class="biz-list">
-            ${businesses.map(b=>`<li><a href="#businesses">${b.name}</a></li>`).join('')}
+            ${businesses.map(b=>`<li><a href="#businesses" class="jump-businesses" data-biz="${b.id}">${b.id==='other'?'Other Businesses':b.name}</a></li>`).join('')}
           </ul>
         </div>
         <div class="footer-col">
@@ -697,9 +756,9 @@ function renderFooter(){
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Grafted Ministries</h4>
+          <h4>NestEffect Ministries</h4>
           <ul>
-            <li><a href="/grafted/privacy/">Grafted Privacy Policy</a></li>
+            <li><a href="/grafted/privacy">Grafted Privacy Policy</a></li>
           </ul>
         </div>
       </div>
@@ -736,6 +795,7 @@ function attachEvents(){
   document.querySelectorAll('.jump-businesses').forEach(el => {
     el.addEventListener('click', (e) => {
       e.preventDefault();
+      if (el.dataset.biz){ activeBusiness = el.dataset.biz; activeSubTab = businesses.find(b=>b.id===activeBusiness).subTabs[0].id; render(); }
       document.getElementById('businesses').scrollIntoView({behavior:'smooth'});
     });
   });
@@ -743,7 +803,7 @@ function attachEvents(){
   document.querySelectorAll('.biz-tab').forEach(el => {
     el.addEventListener('click', () => {
       activeBusiness = el.dataset.biz;
-      activeSubTab = 'overview';
+      activeSubTab = businesses.find(b=>b.id===activeBusiness).subTabs[0].id;
       render();
       document.getElementById('businesses').scrollIntoView({behavior:'smooth', block:'start'});
     });
